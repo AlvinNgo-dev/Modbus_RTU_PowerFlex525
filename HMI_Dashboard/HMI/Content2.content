@@ -1,0 +1,776 @@
+<div id="Content2" data-tchmi-type="TcHmi.Controls.System.TcHmiContent" data-tchmi-top="0" data-tchmi-left="0" data-tchmi-width="1180" data-tchmi-height="797" data-tchmi-width-unit="px" data-tchmi-height-unit="px" data-tchmi-zindex="1">
+
+    <div id="TcHmiRadialGauge_1" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiRadialGauge" data-tchmi-base-animation-time="1000" data-tchmi-decimal-digits="2" data-tchmi-gauge-alignment="Center" data-tchmi-height="170" data-tchmi-height-unit="px" data-tchmi-label-range="10" data-tchmi-left="742" data-tchmi-left-unit="px" data-tchmi-show-labels="True" data-tchmi-show-ticks="False" data-tchmi-show-value-text="True" data-tchmi-start-from-zero="True" data-tchmi-top="44" data-tchmi-top-unit="px" data-tchmi-width="170" data-tchmi-width-unit="px" data-tchmi-max-value="50" data-tchmi-unit="V" data-tchmi-unit-font-size="12" data-tchmi-unit-font-weight="Bold" data-tchmi-value="0" data-tchmi-zindex="1" data-tchmi-label-position="Inside" data-tchmi-legend-font-family="5" data-tchmi-label-font-family="2" data-tchmi-label-font-size="10" data-tchmi-legend-font-size="12" data-tchmi-value-font-size="12">
+<script data-tchmi-target-attribute="data-tchmi-tick-definition" type="application/json">
+{
+  "mainTickRange": 20,
+  "subTickRange": 5
+}
+</script>
+
+
+<script data-tchmi-target-attribute="data-tchmi-gauge-background-color" type="application/json">
+{
+  "angle": 0.0,
+  "stopPoints": [
+    {
+      "color": "rgba(0, 0, 0, 1)",
+      "stop": "0%"
+    },
+    {
+      "color": "rgba(0, 0, 0, 1)",
+      "stop": "100%"
+    }
+  ]
+}
+</script>
+
+
+
+
+
+<script data-tchmi-target-attribute="data-tchmi-progress-background-color" type="application/json">
+{
+  "color": "rgba(5, 255, 145, 1)"
+}
+</script>
+
+
+
+<script data-tchmi-target-attribute="data-tchmi-value-color" type="application/json">
+{
+  "color": "rgba(5, 255, 145, 1)"
+}
+</script>
+
+<script data-tchmi-target-attribute="data-tchmi-label-color" type="application/json">
+{
+  "color": "rgba(5, 255, 145, 1)"
+}
+</script>
+
+<script data-tchmi-target-attribute="data-tchmi-unit-color" type="application/json">
+{
+  "color": "rgba(5, 255, 145, 1)"
+}
+</script>
+
+<script data-tchmi-target-attribute="data-tchmi-tick-color" type="application/json">
+{
+  "color": "rgba(5, 255, 145, 1)"
+}
+</script>
+
+<script data-tchmi-target-attribute="data-tchmi-trigger" type="application/json">
+[
+  {
+    "event": "%ctx%owner::Id|EventRegistrationMode=Resolve%/ctx%.onValueChanged",
+    "actions": [
+      {
+        "objectType": "WriteToSymbol",
+        "active": true,
+        "symbolExpression": "%ctx%owner::Value%/ctx%",
+        "value": {
+          "objectType": "Symbol",
+          "valueType": "tchmi:general#/definitions/Number",
+          "symbolExpression": "%s%ADS.PLC1.MAIN.DCBUS_Voltage%/s%"
+        },
+        "asyncWait": true
+      }
+    ]
+  },
+  {
+    "event": "%f%%s%ADS.PLC1.MAIN.DCBUS_Voltage%/s%%/f%",
+    "actions": [
+      {
+        "objectType": "WriteToSymbol",
+        "active": true,
+        "symbolExpression": "%ctx%owner::Value%/ctx%",
+        "value": {
+          "objectType": "Symbol",
+          "valueType": "tchmi:general#/definitions/Number",
+          "symbolExpression": "%s%ADS.PLC1.MAIN.DCBUS_Voltage%/s%"
+        },
+        "asyncWait": true
+      }
+    ]
+  }
+]
+</script>
+
+
+</div>
+<div id="TcHmiRadialGauge_2" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiRadialGauge" data-tchmi-base-animation-time="1000" data-tchmi-decimal-digits="2" data-tchmi-gauge-alignment="Center" data-tchmi-height="170" data-tchmi-height-unit="px" data-tchmi-label-range="5" data-tchmi-left="961" data-tchmi-left-unit="px" data-tchmi-show-labels="True" data-tchmi-show-ticks="False" data-tchmi-show-value-text="True" data-tchmi-start-from-zero="True" data-tchmi-top="44" data-tchmi-top-unit="px" data-tchmi-width="170" data-tchmi-width-unit="px" data-tchmi-max-value="20" data-tchmi-unit="Amps" data-tchmi-unit-font-size="12" data-tchmi-unit-font-weight="Bold" data-tchmi-zindex="1" data-tchmi-value-font-size="12">
+<script data-tchmi-target-attribute="data-tchmi-tick-definition" type="application/json">
+{
+  "mainTickRange": 20,
+  "subTickRange": 5
+}
+</script>
+
+
+<script data-tchmi-target-attribute="data-tchmi-gauge-background-color" type="application/json">
+{
+  "angle": 0.0,
+  "stopPoints": [
+    {
+      "color": "rgba(0, 0, 0, 1)",
+      "stop": "0%"
+    },
+    {
+      "color": "rgba(0, 0, 0, 1)",
+      "stop": "100%"
+    }
+  ]
+}
+</script>
+
+<script data-tchmi-target-attribute="data-tchmi-value-color" type="application/json">
+{
+  "color": "rgba(5, 255, 145, 1)"
+}
+</script>
+
+<script data-tchmi-target-attribute="data-tchmi-label-color" type="application/json">
+{
+  "color": "rgba(5, 255, 145, 1)"
+}
+</script>
+
+<script data-tchmi-target-attribute="data-tchmi-unit-color" type="application/json">
+{
+  "color": "rgba(5, 255, 145, 1)"
+}
+</script>
+
+
+
+
+
+<script data-tchmi-target-attribute="data-tchmi-tick-color" type="application/json">
+{
+  "color": "rgba(5, 255, 145, 1)"
+}
+</script>
+
+<script data-tchmi-target-attribute="data-tchmi-progress-background-color" type="application/json">
+{
+  "color": "rgba(5, 255, 145, 1)"
+}
+</script>
+
+<script data-tchmi-target-attribute="data-tchmi-knob-color" type="application/json">
+{
+  "color": "rgba(5, 255, 145, 1)"
+}
+</script>
+
+<script data-tchmi-target-attribute="data-tchmi-trigger" type="application/json">
+[
+  {
+    "event": "%ctx%owner::Id|EventRegistrationMode=Resolve%/ctx%.onValueChanged",
+    "actions": [
+      {
+        "objectType": "WriteToSymbol",
+        "active": true,
+        "symbolExpression": "%ctx%owner::Value%/ctx%",
+        "value": {
+          "objectType": "Symbol",
+          "valueType": "tchmi:general#/definitions/Number",
+          "symbolExpression": "%s%ADS.PLC1.MAIN.Output_Current%/s%"
+        },
+        "asyncWait": true
+      }
+    ]
+  },
+  {
+    "event": "%s%ADS.PLC1.MAIN.Output_Current%/s%",
+    "actions": [
+      {
+        "objectType": "WriteToSymbol",
+        "active": true,
+        "symbolExpression": "%ctx%owner::Value%/ctx%",
+        "value": {
+          "objectType": "Symbol",
+          "valueType": "tchmi:general#/definitions/Number",
+          "symbolExpression": "%s%ADS.PLC1.MAIN.Output_Current%/s%"
+        },
+        "asyncWait": true
+      }
+    ]
+  }
+]
+</script>
+</div>
+<div id="TcHmiTextblock_31" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-height="40" data-tchmi-height-unit="px" data-tchmi-left="715" data-tchmi-left-unit="px" data-tchmi-text="DC-BUS Voltage" data-tchmi-top="4" data-tchmi-top-unit="px" data-tchmi-width="221" data-tchmi-width-unit="px" data-tchmi-word-wrap="True" data-tchmi-background-image-vertical-alignment="Center" data-tchmi-background-image-horizontal-alignment="Center" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center" data-tchmi-zindex="1" data-tchmi-text-font-size="30" data-tchmi-text-font-weight="Bold">
+</div>
+<div id="TcHmiTextblock_32" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-height="40" data-tchmi-height-unit="px" data-tchmi-left="936" data-tchmi-left-unit="px" data-tchmi-text="Output Current " data-tchmi-top="4" data-tchmi-top-unit="px" data-tchmi-width="221" data-tchmi-width-unit="px" data-tchmi-word-wrap="True" data-tchmi-background-image-vertical-alignment="Center" data-tchmi-background-image-horizontal-alignment="Center" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center" data-tchmi-zindex="1" data-tchmi-text-font-family="15" data-tchmi-text-font-weight="Bold" data-tchmi-text-font-size="30">
+</div>
+<div id="TcHmiRectangle_7" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiRectangle" data-tchmi-height="221" data-tchmi-height-unit="px" data-tchmi-left="715" data-tchmi-left-unit="px" data-tchmi-top="0" data-tchmi-top-unit="px" data-tchmi-width="221" data-tchmi-width-unit="px" data-tchmi-zindex="0">
+
+<script data-tchmi-target-attribute="data-tchmi-background-color" type="application/json">
+{
+  "color": "rgba(233, 233, 233, 1)"
+}
+</script>
+</div>
+<div id="TcHmiRectangle_8" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiRectangle" data-tchmi-height="221" data-tchmi-height-unit="px" data-tchmi-left="936" data-tchmi-left-unit="px" data-tchmi-top="0" data-tchmi-top-unit="px" data-tchmi-width="221" data-tchmi-width-unit="px" data-tchmi-zindex="0">
+<script data-tchmi-target-attribute="data-tchmi-background-color" type="application/json">
+{
+  "color": "rgba(233, 233, 233, 1)"
+}
+</script>
+</div>
+<div id="TcHmiRectangle_9" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiRectangle" data-tchmi-height="60.5" data-tchmi-height-unit="%" data-tchmi-left="10" data-tchmi-left-unit="px" data-tchmi-top="266" data-tchmi-top-unit="px" data-tchmi-width="100" data-tchmi-width-unit="%" data-tchmi-zindex="0">
+<script data-tchmi-target-attribute="data-tchmi-background-color" type="application/json">
+{
+  "color": "rgba(233, 233, 233, 1)"
+}
+</script>
+</div>
+<div id="TcHmiTextblock_45" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-height="51" data-tchmi-height-unit="px" data-tchmi-left="10" data-tchmi-left-unit="px" data-tchmi-text="Trend Log" data-tchmi-top="269" data-tchmi-top-unit="px" data-tchmi-width="1170" data-tchmi-width-unit="px" data-tchmi-word-wrap="True" data-tchmi-background-image-vertical-alignment="Center" data-tchmi-background-image-horizontal-alignment="Center" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center" data-tchmi-zindex="1" data-tchmi-text-font-size="35" data-tchmi-text-font-weight="Bold">
+</div>
+<div id="TcHmiTextblock_51" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-height="31" data-tchmi-height-unit="px" data-tchmi-left="13" data-tchmi-left-unit="px" data-tchmi-text="DC-BUS Volts" data-tchmi-top="10" data-tchmi-top-unit="px" data-tchmi-width="345" data-tchmi-width-unit="px" data-tchmi-word-wrap="True" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center" data-tchmi-text-font-size="20">
+
+<script data-tchmi-target-attribute="data-tchmi-background-color" type="application/json">
+{
+  "color": "rgba(168, 168, 168, 1)"
+}
+</script>
+</div>
+<div id="TcHmiTextbox_20" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextbox" data-tchmi-height="31" data-tchmi-height-unit="px" data-tchmi-horizontal-scroll="Auto" data-tchmi-left="13" data-tchmi-left-unit="px" data-tchmi-reset-to-last-valid-value="True" data-tchmi-text="Textbox" data-tchmi-top="41" data-tchmi-top-unit="px" data-tchmi-vertical-scroll="Auto" data-tchmi-width="345" data-tchmi-width-unit="px" data-tchmi-text-horizontal-alignment="Center" data-tchmi-placeholder="%f%%s%ADS.PLC1.MAIN.DCBUS_Voltage%/s% V%/f%" data-tchmi-text-font-size="20">
+<script data-tchmi-target-attribute="data-tchmi-content-padding" type="application/json">
+{
+  "top": 3,
+  "right": 3,
+  "bottom": 3,
+  "left": 3
+}
+</script>
+
+
+<script data-tchmi-target-attribute="data-tchmi-trigger" type="application/json">
+[
+  {
+    "event": "%ctx%owner::Id|EventRegistrationMode=Resolve%/ctx%.onTextChanged",
+    "actions": [
+      {
+        "objectType": "WriteToSymbol",
+        "active": true,
+        "symbolExpression": "%ctx%owner::Placeholder%/ctx%",
+        "value": {
+          "objectType": "Symbol",
+          "valueType": "tchmi:general#/definitions/String",
+          "symbolExpression": "%s%ADS.PLC1.MAIN.DCBUS_Voltage%/s%"
+        },
+        "asyncWait": true
+      }
+    ]
+  },
+  {
+    "event": "%s%ADS.PLC1.MAIN.DCBUS_Voltage%/s%",
+    "actions": [
+      {
+        "objectType": "WriteToSymbol",
+        "active": true,
+        "symbolExpression": "%ctx%owner::Text%/ctx%",
+        "value": {
+          "objectType": "Symbol",
+          "valueType": "tchmi:general#/definitions/String",
+          "symbolExpression": "%s%ADS.PLC1.MAIN.DCBUS_Voltage%/s%"
+        },
+        "asyncWait": true
+      }
+    ]
+  }
+]
+</script>
+
+
+</div>
+<div id="TcHmiTextblock_52" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-height="31" data-tchmi-height-unit="px" data-tchmi-left="358" data-tchmi-left-unit="px" data-tchmi-text="Output Current" data-tchmi-top="10" data-tchmi-top-unit="px" data-tchmi-width="345" data-tchmi-width-unit="px" data-tchmi-word-wrap="True" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center" data-tchmi-text-font-size="20">
+<script data-tchmi-target-attribute="data-tchmi-background-color" type="application/json">
+{
+  "color": "rgba(168, 168, 168, 1)"
+}
+</script>
+</div>
+<div id="TcHmiTextbox_21" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextbox" data-tchmi-height="31" data-tchmi-height-unit="px" data-tchmi-horizontal-scroll="Auto" data-tchmi-left="358" data-tchmi-left-unit="px" data-tchmi-reset-to-last-valid-value="True" data-tchmi-text="Textbox" data-tchmi-top="41" data-tchmi-top-unit="px" data-tchmi-vertical-scroll="Auto" data-tchmi-width="345" data-tchmi-width-unit="px" data-tchmi-text-horizontal-alignment="Center" data-tchmi-placeholder="%f%%s%ADS.PLC1.MAIN.Output_Current%/s% A%/f%" data-tchmi-text-font-size="20">
+<script data-tchmi-target-attribute="data-tchmi-content-padding" type="application/json">
+{
+  "top": 3,
+  "right": 3,
+  "bottom": 3,
+  "left": 3
+}
+</script>
+
+
+<script data-tchmi-target-attribute="data-tchmi-trigger" type="application/json">
+[
+  {
+    "event": "%ctx%owner::Id|EventRegistrationMode=Resolve%/ctx%.onTextChanged",
+    "actions": [
+      {
+        "objectType": "WriteToSymbol",
+        "active": true,
+        "symbolExpression": "%ctx%owner::Placeholder%/ctx%",
+        "value": {
+          "objectType": "Symbol",
+          "valueType": "tchmi:general#/definitions/String",
+          "symbolExpression": "%s%ADS.PLC1.MAIN.Output_Current%/s%"
+        },
+        "asyncWait": true
+      }
+    ]
+  },
+  {
+    "event": "%s%ADS.PLC1.MAIN.Output_Current%/s%",
+    "actions": [
+      {
+        "objectType": "WriteToSymbol",
+        "active": true,
+        "symbolExpression": "%ctx%owner::Text%/ctx%",
+        "value": {
+          "objectType": "Symbol",
+          "valueType": "tchmi:general#/definitions/String",
+          "symbolExpression": "%s%ADS.PLC1.MAIN.Output_Current%/s%"
+        },
+        "asyncWait": true
+      }
+    ]
+  }
+]
+</script>
+
+
+</div>
+<div id="TcHmiTextblock_53" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-height="31" data-tchmi-height-unit="px" data-tchmi-left="13" data-tchmi-left-unit="px" data-tchmi-text="Time" data-tchmi-top="81" data-tchmi-top-unit="px" data-tchmi-width="345" data-tchmi-width-unit="px" data-tchmi-word-wrap="True" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center" data-tchmi-text-font-size="20">
+<script data-tchmi-target-attribute="data-tchmi-background-color" type="application/json">
+{
+  "color": "rgba(168, 168, 168, 1)"
+}
+</script>
+</div>
+<div id="TcHmiTextblock_54" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-height="31" data-tchmi-height-unit="px" data-tchmi-left="358" data-tchmi-left-unit="px" data-tchmi-text="Frequency" data-tchmi-top="81" data-tchmi-top-unit="px" data-tchmi-width="345" data-tchmi-width-unit="px" data-tchmi-word-wrap="True" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center" data-tchmi-text-font-size="20">
+<script data-tchmi-target-attribute="data-tchmi-background-color" type="application/json">
+{
+  "color": "rgba(168, 168, 168, 1)"
+}
+</script>
+</div>
+<div id="TcHmiTextbox_23" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextbox" data-tchmi-height="31" data-tchmi-height-unit="px" data-tchmi-horizontal-scroll="Auto" data-tchmi-left="358" data-tchmi-left-unit="px" data-tchmi-reset-to-last-valid-value="True" data-tchmi-text="Textbox" data-tchmi-top="112" data-tchmi-top-unit="px" data-tchmi-vertical-scroll="Auto" data-tchmi-width="345" data-tchmi-width-unit="px" data-tchmi-text-horizontal-alignment="Center" data-tchmi-placeholder="%s%ADS.PLC1.MAIN.Frequency_Command%/s%" data-tchmi-system-keyboard-input-mode="decimal" data-tchmi-text-font-size="20">
+<script data-tchmi-target-attribute="data-tchmi-content-padding" type="application/json">
+{
+  "top": 3,
+  "right": 3,
+  "bottom": 3,
+  "left": 3
+}
+</script>
+
+
+<script data-tchmi-target-attribute="data-tchmi-trigger" type="application/json">
+[
+  {
+    "event": "%ctx%owner::Id|EventRegistrationMode=Resolve%/ctx%.onTextChanged",
+    "actions": [
+      {
+        "objectType": "WriteToSymbol",
+        "active": true,
+        "symbolExpression": "%ctx%owner::Placeholder%/ctx%",
+        "value": {
+          "objectType": "Symbol",
+          "valueType": "tchmi:general#/definitions/String",
+          "symbolExpression": "%s%ADS.PLC1.MAIN.Frequency_Command%/s%"
+        },
+        "asyncWait": true
+      }
+    ]
+  },
+  {
+    "event": "%s%ADS.PLC1.MAIN.Frequency_Command%/s%",
+    "actions": [
+      {
+        "objectType": "WriteToSymbol",
+        "active": true,
+        "symbolExpression": "%ctx%owner::Text%/ctx%",
+        "value": {
+          "objectType": "Symbol",
+          "valueType": "tchmi:general#/definitions/String",
+          "symbolExpression": "%s%ADS.PLC1.MAIN.Frequency_Command%/s%"
+        },
+        "asyncWait": true
+      }
+    ]
+  }
+]
+</script>
+
+
+</div>
+<div id="TcHmiDateTimeDisplay_1" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiDateTimeDisplay" data-tchmi-height="31" data-tchmi-height-unit="px" data-tchmi-left="13" data-tchmi-left-unit="px" data-tchmi-top="114" data-tchmi-top-unit="px" data-tchmi-width="345" data-tchmi-width-unit="px" data-tchmi-text-font-family="12" data-tchmi-time-display-layout="Time" data-tchmi-text-font-size="20">
+
+<script data-tchmi-target-attribute="data-tchmi-background-color" type="application/json">
+{
+  "color": "rgba(255, 255, 255, 1)"
+}
+</script>
+
+<script data-tchmi-target-attribute="data-tchmi-border-color" type="application/json">
+{
+  "color": "rgba(0, 0, 0, 1)"
+}
+</script>
+</div>
+<div id="TcHmiTextblock_58" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-height="31" data-tchmi-height-unit="px" data-tchmi-left="311" data-tchmi-left-unit="px" data-tchmi-text="V" data-tchmi-top="41" data-tchmi-top-unit="px" data-tchmi-width="47" data-tchmi-width-unit="px" data-tchmi-word-wrap="True" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center" data-tchmi-text-font-size="20">
+
+
+</div>
+<div id="TcHmiTextblock_59" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-height="31" data-tchmi-height-unit="px" data-tchmi-left="656" data-tchmi-left-unit="px" data-tchmi-text="A" data-tchmi-top="41" data-tchmi-top-unit="px" data-tchmi-width="47" data-tchmi-width-unit="px" data-tchmi-word-wrap="True" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center" data-tchmi-text-font-size="20">
+
+
+</div>
+<div id="TcHmiTextblock_60" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-height="31" data-tchmi-height-unit="px" data-tchmi-left="656" data-tchmi-left-unit="px" data-tchmi-text="Hz" data-tchmi-top="112" data-tchmi-top-unit="px" data-tchmi-width="47" data-tchmi-width-unit="px" data-tchmi-word-wrap="True" data-tchmi-text-font-size="20" data-tchmi-text-horizontal-alignment="Center" data-tchmi-text-vertical-alignment="Center">
+
+
+</div>
+<div id="TcHmiHtmlHost_2" data-tchmi-type="TcHmi.Controls.System.TcHmiHtmlHost" data-tchmi-height="50.0" data-tchmi-height-unit="%" data-tchmi-left="10" data-tchmi-left-unit="px" data-tchmi-top="330" data-tchmi-top-unit="px" data-tchmi-width="99.2" data-tchmi-width-unit="%" data-tchmi-zindex="1">
+<script src="Chart.js"></script>
+    <style>
+    
+    #chart {
+        width: 100% !important;
+        height: 100% !important;
+        display: block;
+    }
+</style>
+        <canvas id="chart"></canvas>
+        <script>
+(function () {
+    const ctx = document.getElementById('chart').getContext('2d');
+
+    const chart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: [],
+            datasets: [
+                {
+                    label: 'Frequency',
+                    data: [],
+                    borderColor: '#00d4ff',   // cyan
+                    backgroundColor: 'rgba(0,212,255,0.1)',
+                    borderWidth: 2,
+                    fill: false
+                },
+                {
+                    label: 'Current',
+                    data: [],
+                    borderColor: '#00ff88',   // green
+                    backgroundColor: 'rgba(0,255,136,0.1)',
+                    borderWidth: 2,
+                    fill: false
+                },
+                {
+                    label: 'Voltage',
+                    data: [],
+                    borderColor: '#ffaa00',   // orange
+                    backgroundColor: 'rgba(255,170,0,0.1)',
+                    borderWidth: 2,
+                    fill: false
+                }
+            ]
+        },
+        options: {
+            animation: false,
+            responsive: true,
+            plugins: {
+                legend: {
+                    labels: {
+                        color: '#ffffff' // This fixes the Legend text (Frequency, Current, etc.)
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    display: true,
+                    ticks: { color: '#ffffff' }, // Fixes X-axis time labels
+                    grid: { color: 'rgba(255, 255, 255, 0.1)' } // Lightens grid lines
+                },
+                y: {
+                    beginAtZero: true,   // always start at 0
+                    min: 0,              // hard floor
+                    suggestedMax: 1000,  // optional (lets Chart auto-scale better)
+                    ticks: { color: '#ffffff' },
+                    grid: { color: 'rgba(255, 255, 255, 0.1)' }
+                }
+            }
+        }
+    });
+
+    const MAX_POINTS = 50;
+
+    function addData(freq, curr, volt) {
+        const time = new Date().toLocaleTimeString();
+
+        // Clamp negative values to 0
+        freq = Math.max(0, freq);
+        curr = Math.max(0, curr);
+        volt = Math.max(0, volt);
+
+        chart.data.labels.push(time);
+        chart.data.datasets[0].data.push(freq);
+        chart.data.datasets[1].data.push(curr);
+        chart.data.datasets[2].data.push(volt);
+
+        if (chart.data.labels.length > MAX_POINTS) {
+            chart.data.labels.shift();
+            chart.data.datasets.forEach(ds => ds.data.shift());
+        }
+
+        chart.update();
+    }
+
+    // === TwinCAT symbol subscription ===
+    function subscribe(symbolName, callback) {
+        TcHmi.Symbol.readEx2(symbolName, function (data) {
+            if (data.error === TcHmi.Errors.NONE) {
+                callback(data.value);
+            }
+        });
+    }
+
+    // polling loop (simple + stable)
+    setInterval(function () {
+        let freq = 0, curr = 0, volt = 0;
+
+        subscribe('%s%ADS.PLC1.MAIN.Frequency_Command%/s%', v => freq = v);
+        subscribe('%s%ADS.PLC1.MAIN.Output_Current%/s%', v => curr = v);
+        subscribe('%s%ADS.PLC1.MAIN.DCBUS_Voltage%/s%', v => volt = v);
+
+        setTimeout(() => {
+            addData(freq, curr, volt);
+        }, 100);
+
+    }, 1000);
+
+})();
+        </script>
+
+        <script data-tchmi-target-attribute="data-tchmi-trigger" type="application/json">
+            [
+            {
+            "event": "%ctx%owner::Id|EventRegistrationMode=Resolve%/ctx%.onAttached",
+            "actions": [
+            {
+            "objectType": "JavaScript",
+            "active": true,
+            "sourceLines": [
+            "console.log('HTML Host attached setupDataforTrend');",
+            "",
+            "async function setupDataforTrend() {",
+            "    try {",
+            "        const freq = await ReadFromServer('%s%PLC1.MAIN.Frequency_Command%/s%');",
+            "        const curr = await ReadFromServer('%s%PLC1.MAIN.Output_Current%/s%');",
+            "        const volt = await ReadFromServer('%s%PLC1.MAIN.DCBUS_Voltage%/s%');",
+            "",
+            "        const time = new Date().toLocaleTimeString();",
+            "",
+            "        // push new data",
+            "        xValuesG.push(time);",
+            "        yValuesG.freq.push(freq);",
+            "        yValuesG.curr.push(curr);",
+            "        yValuesG.volt.push(volt);",
+            "",
+            "        // buffer limit (same logic as before)",
+            "        if (xValuesG.length > MAX_POINTS) {",
+            "            xValuesG.shift();",
+            "            yValuesG.freq.shift();",
+            "            yValuesG.curr.shift();",
+            "            yValuesG.volt.shift();",
+            "        }",
+            "",
+            "    } catch (error) {",
+            "        console.log(`error occurred in setupDataforTrend = ${error}`);",
+            "    }",
+            "}"
+            ],
+            "asyncWait": true,
+            "waitMode": "Synchronous"
+            }
+            ]
+            }
+            ]
+        </script>
+    </div>
+<div id="TcHmiHtmlHost_Read_6" data-tchmi-type="TcHmi.Controls.System.TcHmiHtmlHost" data-tchmi-width="692" data-tchmi-height="116" data-tchmi-left="13" data-tchmi-top="150" data-tchmi-zindex="2">
+<style>
+        .container {
+            width: 100%;
+            font-family: Arial;
+        }
+
+    .bar-wrapper {
+        position: relative;
+        width: 100%;
+        height: 20px;
+        background: #ccc;
+        border-radius: 10px;
+        overflow: hidden;
+        margin-top: 10px;
+    }
+    
+    /* fill stays below ticks */
+    .bar-fill {
+        position: absolute;
+        height: 100%;
+        width: 0%;
+        border-radius: 10px;
+        z-index: 1;
+        transition: width 0.3s linear, background 0.3s linear;
+    }
+
+    /* ticks overlay */
+    .ticks {
+        position: absolute;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 2;
+    }
+
+    .tick {
+        position: absolute;
+        width: 1px;
+        height: 100%;
+        background: rgba(0,0,0,0.4);
+    }
+
+    .tick-label {
+        position: absolute;
+        top: 22px;
+        font-size: 10px;
+        transform: translateX(-50%);
+        white-space: nowrap;
+    }
+    .scale-labels {
+        position: relative;
+        width: 100%;
+        height: 18px;
+        margin-top: 4px;
+    }
+
+    .scale-label {
+        position: absolute;
+        font-size: 9px;
+        transform: translateX(-50%);
+        white-space: nowrap;
+    }
+    </style>
+
+        <div class="container">
+            <h3>Frequency Feedback (Read)</h3>
+
+            <div class="bar-wrapper">
+                <div class="bar-fill" id="barFill">
+
+</div>
+                <div class="ticks" id="ticks"></div>
+            </div>
+
+            <!-- ✅ CORRECT POSITION -->
+            <div class="scale-labels" id="scaleLabels"></div>
+            <div class="label">
+                Frequency: <span id="readVal">0</span> Hz
+            </div>
+        </div>
+
+    <script>
+    const MAX = 6000;
+
+    const bar = document.getElementById("barFill");
+    const output = document.getElementById("readVal");
+    const tickContainer = document.getElementById("ticks");
+    
+    // create ticks every 10 Hz (0–60)
+    for (let i = 0; i <= 60; i += 10) {
+        let percent = (i / 60) * 100;
+
+        // tick
+        let tick = document.createElement("div");
+        tick.className = "tick";
+        tick.style.left = percent + "%";
+
+        // label
+        let label = document.createElement("div");
+        label.className = "tick-label";
+        label.innerText = i;
+
+        // FIX edge alignment
+        if (i === 0) {
+            label.style.left = "0%";
+            label.style.transform = "translateX(0)";
+        } else if (i === 60) {
+            label.style.left = "100%";
+            label.style.transform = "translateX(-100%)";
+        } else {
+            label.style.left = percent + "%";
+        }
+
+        tickContainer.appendChild(tick);
+        tickContainer.appendChild(label);
+    }
+    const scaleContainer = document.getElementById("scaleLabels");
+
+    // create labels from 0 to 60 (step = 1)
+    for (let i = 0; i <= 60; i++) {
+        if (i % 10 !== 0) continue;   // label every 10
+            let percent = (i / 60) * 100;
+
+            let label = document.createElement("div");
+            label.className = "scale-label";
+            label.innerText = i;
+
+        // edge alignment fix
+        if (i === 0) {
+            label.style.left = "0%";
+            label.style.transform = "translateX(0)";
+        } else if (i === 60) {
+            label.style.left = "100%";
+            label.style.transform = "translateX(-100%)";
+        } else {
+            label.style.left = percent + "%";
+        }
+
+        scaleContainer.appendChild(label);
+    }
+    function getColor(percent) {
+        // percent: 0 → 100
+        const r = Math.min(255, Math.floor(255 * (percent / 100)));
+        const g = Math.min(255, Math.floor(255 * (1 - percent / 100)));
+
+        return `rgb(${r}, ${g}, 0)`; // green → red
+    }
+
+    setInterval(() => {
+        TcHmi.Symbol.readEx2('%s%ADS.PLC1.MAIN.ReadRegs.ReadData.1%/s%', data => {
+            if (data.error === TcHmi.Errors.NONE) {
+
+                let value = data.value;
+                let percent = (value / MAX) * 100;
+
+                // clamp
+                percent = Math.max(0, Math.min(100, percent));
+
+                // update bar
+                bar.style.width = percent + "%";
+                bar.style.background = getColor(percent);
+
+                // update text
+                output.innerHTML = value/100;
+            }
+        });
+    }, 500);
+    </script>
+</div>
+</div>

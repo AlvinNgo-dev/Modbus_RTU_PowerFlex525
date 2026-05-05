@@ -1,0 +1,172 @@
+<?xml version="1.0"?>
+<TcSmProject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.beckhoff.com/schemas/2012/07/TcSmProject" TcSmVersion="1.0" TcVersion="3.1.4026.20">
+	<DataTypes>
+		<DataType>
+			<Name GUID="{F852D9F7-9DB9-AE77-EE6D-D9BA52CDE308}" Namespace="Tc2_ModbusRTU" AutoDeleteType="true">MB_KL6inData22B</Name>
+			<BitSize>192</BitSize>
+			<SubItem>
+				<Name>Status</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000004}">WORD</Type>
+				<BitSize>16</BitSize>
+				<BitOffs>0</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>D</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000001}">BYTE</Type>
+				<ArrayInfo>
+					<LBound>0</LBound>
+					<Elements>22</Elements>
+				</ArrayInfo>
+				<BitSize>176</BitSize>
+				<BitOffs>16</BitOffs>
+			</SubItem>
+			<Properties>
+				<Property>
+					<Name>hide</Name>
+				</Property>
+			</Properties>
+		</DataType>
+		<DataType>
+			<Name GUID="{E4C24E72-EF65-C814-8E17-663F53275EE3}" Namespace="Tc2_ModbusRTU" AutoDeleteType="true">MB_KL6outData22B</Name>
+			<BitSize>192</BitSize>
+			<SubItem>
+				<Name>Ctrl</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000004}">WORD</Type>
+				<BitSize>16</BitSize>
+				<BitOffs>0</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>D</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000001}">BYTE</Type>
+				<ArrayInfo>
+					<LBound>0</LBound>
+					<Elements>22</Elements>
+				</ArrayInfo>
+				<BitSize>176</BitSize>
+				<BitOffs>16</BitOffs>
+			</SubItem>
+			<Properties>
+				<Property>
+					<Name>hide</Name>
+				</Property>
+			</Properties>
+		</DataType>
+	</DataTypes>
+	<Project ProjectGUID="{69E2BDE8-C8E0-4053-8708-263D2AF98655}" Target64Bit="true" ShowHideConfigurations="#x6">
+		<System>
+			<Tasks>
+				<Task Id="3" Priority="20" CycleTime="100000" AmsPort="350" AdtTasks="true">
+					<Name>PlcTask</Name>
+				</Task>
+			</Tasks>
+		</System>
+		<Plc>
+			<Project GUID="{4A50F02A-F412-4E29-966A-2DF161523368}" Name="Mb_Master_RTU" PrjFilePath="Mb_Master_RTU\Mb_Master_RTU.plcproj" TmcFilePath="Mb_Master_RTU\Mb_Master_RTU.tmc" ReloadTmc="true" AmsPort="851" FileArchiveSettings="#x000e" SymbolicMapping="true">
+				<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcHash="{7C7C2B5A-23E5-F6D9-1DCF-40E9F77521FF}" TmcPath="Mb_Master_RTU\Mb_Master_RTU.tmc">
+					<Name>Mb_Master_RTU Instance</Name>
+					<CLSID ClassFactory="TcPlc30">{08500001-0000-0000-F000-000000000064}</CLSID>
+					<Vars VarGrpType="2" AreaNo="1">
+						<Name>PlcTask Outputs</Name>
+						<Var>
+							<Name>MAIN.ReadRegs.modbus485.OutData</Name>
+							<Type GUID="{E4C24E72-EF65-C814-8E17-663F53275EE3}" Namespace="Tc2_ModbusRTU">MB_KL6outData22B</Type>
+						</Var>
+						<Var>
+							<Name>MAIN.WriteRegs.modbus485.OutData</Name>
+							<Type GUID="{E4C24E72-EF65-C814-8E17-663F53275EE3}" Namespace="Tc2_ModbusRTU">MB_KL6outData22B</Type>
+						</Var>
+					</Vars>
+					<Vars VarGrpType="1">
+						<Name>PlcTask Inputs</Name>
+						<Var>
+							<Name>MAIN.ReadRegs.modbus485.InData</Name>
+							<Type GUID="{F852D9F7-9DB9-AE77-EE6D-D9BA52CDE308}" Namespace="Tc2_ModbusRTU">MB_KL6inData22B</Type>
+						</Var>
+						<Var>
+							<Name>MAIN.ReadRegs.modbus485.WcState</Name>
+							<Type>BOOL</Type>
+						</Var>
+						<Var>
+							<Name>MAIN.WriteRegs.modbus485.InData</Name>
+							<Type GUID="{F852D9F7-9DB9-AE77-EE6D-D9BA52CDE308}" Namespace="Tc2_ModbusRTU">MB_KL6inData22B</Type>
+						</Var>
+						<Var>
+							<Name>MAIN.WriteRegs.modbus485.WcState</Name>
+							<Type>BOOL</Type>
+						</Var>
+					</Vars>
+					<UnrestoredVarLinks ImportTime="2026-04-16T16:56:15">
+						<OwnerA Name="InputDst" Prefix="TIPC^Mb_Master_RTU^Mb_Master_RTU Instance" Type="1">
+							<OwnerB Name="TIID^Device 1 (EtherCAT)^Term 1 (EK1200)^Term 3 (EL6021)">
+								<Link VarA="MAIN.MbMaster_Read.InData^D" TypeA="ARRAY [0..21] OF BYTE" InOutA="0" ParentTypeA="MB_KL6inData22B" GuidA="{18071995-0000-0000-0000-000300000016}" VarB="COM TxPDO-Map Inputs^Data In 0" Size="8" RestoreInfo="ANotFound"/>
+								<Link VarA="MAIN.MbMaster_Read.InData^D" TypeA="ARRAY [0..21] OF BYTE" InOutA="0" ParentTypeA="MB_KL6inData22B" GuidA="{18071995-0000-0000-0000-000300000016}" VarB="COM TxPDO-Map Inputs^Data In 1" Size="8" OffsA="8" RestoreInfo="ANotFound"/>
+								<Link VarA="MAIN.MbMaster_Read.InData^D" TypeA="ARRAY [0..21] OF BYTE" InOutA="0" ParentTypeA="MB_KL6inData22B" GuidA="{18071995-0000-0000-0000-000300000016}" VarB="COM TxPDO-Map Inputs^Data In 10" Size="8" OffsA="80" RestoreInfo="ANotFound"/>
+								<Link VarA="MAIN.MbMaster_Read.InData^D" TypeA="ARRAY [0..21] OF BYTE" InOutA="0" ParentTypeA="MB_KL6inData22B" GuidA="{18071995-0000-0000-0000-000300000016}" VarB="COM TxPDO-Map Inputs^Data In 11" Size="8" OffsA="88" RestoreInfo="ANotFound"/>
+								<Link VarA="MAIN.MbMaster_Read.InData^D" TypeA="ARRAY [0..21] OF BYTE" InOutA="0" ParentTypeA="MB_KL6inData22B" GuidA="{18071995-0000-0000-0000-000300000016}" VarB="COM TxPDO-Map Inputs^Data In 12" Size="8" OffsA="96" RestoreInfo="ANotFound"/>
+								<Link VarA="MAIN.MbMaster_Read.InData^D" TypeA="ARRAY [0..21] OF BYTE" InOutA="0" ParentTypeA="MB_KL6inData22B" GuidA="{18071995-0000-0000-0000-000300000016}" VarB="COM TxPDO-Map Inputs^Data In 13" Size="8" OffsA="104" RestoreInfo="ANotFound"/>
+								<Link VarA="MAIN.MbMaster_Read.InData^D" TypeA="ARRAY [0..21] OF BYTE" InOutA="0" ParentTypeA="MB_KL6inData22B" GuidA="{18071995-0000-0000-0000-000300000016}" VarB="COM TxPDO-Map Inputs^Data In 14" Size="8" OffsA="112" RestoreInfo="ANotFound"/>
+								<Link VarA="MAIN.MbMaster_Read.InData^D" TypeA="ARRAY [0..21] OF BYTE" InOutA="0" ParentTypeA="MB_KL6inData22B" GuidA="{18071995-0000-0000-0000-000300000016}" VarB="COM TxPDO-Map Inputs^Data In 15" Size="8" OffsA="120" RestoreInfo="ANotFound"/>
+								<Link VarA="MAIN.MbMaster_Read.InData^D" TypeA="ARRAY [0..21] OF BYTE" InOutA="0" ParentTypeA="MB_KL6inData22B" GuidA="{18071995-0000-0000-0000-000300000016}" VarB="COM TxPDO-Map Inputs^Data In 16" Size="8" OffsA="128" RestoreInfo="ANotFound"/>
+								<Link VarA="MAIN.MbMaster_Read.InData^D" TypeA="ARRAY [0..21] OF BYTE" InOutA="0" ParentTypeA="MB_KL6inData22B" GuidA="{18071995-0000-0000-0000-000300000016}" VarB="COM TxPDO-Map Inputs^Data In 17" Size="8" OffsA="136" RestoreInfo="ANotFound"/>
+								<Link VarA="MAIN.MbMaster_Read.InData^D" TypeA="ARRAY [0..21] OF BYTE" InOutA="0" ParentTypeA="MB_KL6inData22B" GuidA="{18071995-0000-0000-0000-000300000016}" VarB="COM TxPDO-Map Inputs^Data In 18" Size="8" OffsA="144" RestoreInfo="ANotFound"/>
+								<Link VarA="MAIN.MbMaster_Read.InData^D" TypeA="ARRAY [0..21] OF BYTE" InOutA="0" ParentTypeA="MB_KL6inData22B" GuidA="{18071995-0000-0000-0000-000300000016}" VarB="COM TxPDO-Map Inputs^Data In 19" Size="8" OffsA="152" RestoreInfo="ANotFound"/>
+								<Link VarA="MAIN.MbMaster_Read.InData^D" TypeA="ARRAY [0..21] OF BYTE" InOutA="0" ParentTypeA="MB_KL6inData22B" GuidA="{18071995-0000-0000-0000-000300000016}" VarB="COM TxPDO-Map Inputs^Data In 2" Size="8" OffsA="16" RestoreInfo="ANotFound"/>
+								<Link VarA="MAIN.MbMaster_Read.InData^D" TypeA="ARRAY [0..21] OF BYTE" InOutA="0" ParentTypeA="MB_KL6inData22B" GuidA="{18071995-0000-0000-0000-000300000016}" VarB="COM TxPDO-Map Inputs^Data In 20" Size="8" OffsA="160" RestoreInfo="ANotFound"/>
+								<Link VarA="MAIN.MbMaster_Read.InData^D" TypeA="ARRAY [0..21] OF BYTE" InOutA="0" ParentTypeA="MB_KL6inData22B" GuidA="{18071995-0000-0000-0000-000300000016}" VarB="COM TxPDO-Map Inputs^Data In 21" Size="8" OffsA="168" RestoreInfo="ANotFound"/>
+								<Link VarA="MAIN.MbMaster_Read.InData^D" TypeA="ARRAY [0..21] OF BYTE" InOutA="0" ParentTypeA="MB_KL6inData22B" GuidA="{18071995-0000-0000-0000-000300000016}" VarB="COM TxPDO-Map Inputs^Data In 3" Size="8" OffsA="24" RestoreInfo="ANotFound"/>
+								<Link VarA="MAIN.MbMaster_Read.InData^D" TypeA="ARRAY [0..21] OF BYTE" InOutA="0" ParentTypeA="MB_KL6inData22B" GuidA="{18071995-0000-0000-0000-000300000016}" VarB="COM TxPDO-Map Inputs^Data In 4" Size="8" OffsA="32" RestoreInfo="ANotFound"/>
+								<Link VarA="MAIN.MbMaster_Read.InData^D" TypeA="ARRAY [0..21] OF BYTE" InOutA="0" ParentTypeA="MB_KL6inData22B" GuidA="{18071995-0000-0000-0000-000300000016}" VarB="COM TxPDO-Map Inputs^Data In 5" Size="8" OffsA="40" RestoreInfo="ANotFound"/>
+								<Link VarA="MAIN.MbMaster_Read.InData^D" TypeA="ARRAY [0..21] OF BYTE" InOutA="0" ParentTypeA="MB_KL6inData22B" GuidA="{18071995-0000-0000-0000-000300000016}" VarB="COM TxPDO-Map Inputs^Data In 6" Size="8" OffsA="48" RestoreInfo="ANotFound"/>
+								<Link VarA="MAIN.MbMaster_Read.InData^D" TypeA="ARRAY [0..21] OF BYTE" InOutA="0" ParentTypeA="MB_KL6inData22B" GuidA="{18071995-0000-0000-0000-000300000016}" VarB="COM TxPDO-Map Inputs^Data In 7" Size="8" OffsA="56" RestoreInfo="ANotFound"/>
+								<Link VarA="MAIN.MbMaster_Read.InData^D" TypeA="ARRAY [0..21] OF BYTE" InOutA="0" ParentTypeA="MB_KL6inData22B" GuidA="{18071995-0000-0000-0000-000300000016}" VarB="COM TxPDO-Map Inputs^Data In 8" Size="8" OffsA="64" RestoreInfo="ANotFound"/>
+								<Link VarA="MAIN.MbMaster_Read.InData^D" TypeA="ARRAY [0..21] OF BYTE" InOutA="0" ParentTypeA="MB_KL6inData22B" GuidA="{18071995-0000-0000-0000-000300000016}" VarB="COM TxPDO-Map Inputs^Data In 9" Size="8" OffsA="72" RestoreInfo="ANotFound"/>
+								<Link VarA="MAIN.MbMaster_Read.InData^Status" TypeA="WORD" InOutA="0" ParentTypeA="MB_KL6inData22B" GuidA="{18071995-0000-0000-0000-000000000004}" VarB="COM TxPDO-Map Inputs^Status" RestoreInfo="ANotFound"/>
+							</OwnerB>
+						</OwnerA>
+						<OwnerA Name="OutputSrc" Prefix="TIPC^Mb_Master_RTU^Mb_Master_RTU Instance" Type="2">
+							<OwnerB Name="TIID^Device 1 (EtherCAT)^Term 1 (EK1200)^Term 3 (EL6021)">
+								<Link VarA="MAIN.MbMaster_Write_Motor.OutData^Ctrl" TypeA="WORD" InOutA="1" ParentTypeA="MB_KL6outData22B" GuidA="{18071995-0000-0000-0000-000000000004}" VarB="COM RxPDO-Map Outputs^Ctrl" RestoreInfo="ANotFound"/>
+								<Link VarA="MAIN.MbMaster_Write_Motor.OutData^D" TypeA="ARRAY [0..21] OF BYTE" InOutA="1" ParentTypeA="MB_KL6outData22B" GuidA="{18071995-0000-0000-0000-000300000016}" VarB="COM RxPDO-Map Outputs^Data Out 0" Size="8" RestoreInfo="ANotFound"/>
+								<Link VarA="MAIN.MbMaster_Write_Motor.OutData^D" TypeA="ARRAY [0..21] OF BYTE" InOutA="1" ParentTypeA="MB_KL6outData22B" GuidA="{18071995-0000-0000-0000-000300000016}" VarB="COM RxPDO-Map Outputs^Data Out 1" Size="8" OffsA="8" RestoreInfo="ANotFound"/>
+								<Link VarA="MAIN.MbMaster_Write_Motor.OutData^D" TypeA="ARRAY [0..21] OF BYTE" InOutA="1" ParentTypeA="MB_KL6outData22B" GuidA="{18071995-0000-0000-0000-000300000016}" VarB="COM RxPDO-Map Outputs^Data Out 10" Size="8" OffsA="80" RestoreInfo="ANotFound"/>
+								<Link VarA="MAIN.MbMaster_Write_Motor.OutData^D" TypeA="ARRAY [0..21] OF BYTE" InOutA="1" ParentTypeA="MB_KL6outData22B" GuidA="{18071995-0000-0000-0000-000300000016}" VarB="COM RxPDO-Map Outputs^Data Out 11" Size="8" OffsA="88" RestoreInfo="ANotFound"/>
+								<Link VarA="MAIN.MbMaster_Write_Motor.OutData^D" TypeA="ARRAY [0..21] OF BYTE" InOutA="1" ParentTypeA="MB_KL6outData22B" GuidA="{18071995-0000-0000-0000-000300000016}" VarB="COM RxPDO-Map Outputs^Data Out 12" Size="8" OffsA="96" RestoreInfo="ANotFound"/>
+								<Link VarA="MAIN.MbMaster_Write_Motor.OutData^D" TypeA="ARRAY [0..21] OF BYTE" InOutA="1" ParentTypeA="MB_KL6outData22B" GuidA="{18071995-0000-0000-0000-000300000016}" VarB="COM RxPDO-Map Outputs^Data Out 13" Size="8" OffsA="104" RestoreInfo="ANotFound"/>
+								<Link VarA="MAIN.MbMaster_Write_Motor.OutData^D" TypeA="ARRAY [0..21] OF BYTE" InOutA="1" ParentTypeA="MB_KL6outData22B" GuidA="{18071995-0000-0000-0000-000300000016}" VarB="COM RxPDO-Map Outputs^Data Out 14" Size="8" OffsA="112" RestoreInfo="ANotFound"/>
+								<Link VarA="MAIN.MbMaster_Write_Motor.OutData^D" TypeA="ARRAY [0..21] OF BYTE" InOutA="1" ParentTypeA="MB_KL6outData22B" GuidA="{18071995-0000-0000-0000-000300000016}" VarB="COM RxPDO-Map Outputs^Data Out 15" Size="8" OffsA="120" RestoreInfo="ANotFound"/>
+								<Link VarA="MAIN.MbMaster_Write_Motor.OutData^D" TypeA="ARRAY [0..21] OF BYTE" InOutA="1" ParentTypeA="MB_KL6outData22B" GuidA="{18071995-0000-0000-0000-000300000016}" VarB="COM RxPDO-Map Outputs^Data Out 16" Size="8" OffsA="128" RestoreInfo="ANotFound"/>
+								<Link VarA="MAIN.MbMaster_Write_Motor.OutData^D" TypeA="ARRAY [0..21] OF BYTE" InOutA="1" ParentTypeA="MB_KL6outData22B" GuidA="{18071995-0000-0000-0000-000300000016}" VarB="COM RxPDO-Map Outputs^Data Out 17" Size="8" OffsA="136" RestoreInfo="ANotFound"/>
+								<Link VarA="MAIN.MbMaster_Write_Motor.OutData^D" TypeA="ARRAY [0..21] OF BYTE" InOutA="1" ParentTypeA="MB_KL6outData22B" GuidA="{18071995-0000-0000-0000-000300000016}" VarB="COM RxPDO-Map Outputs^Data Out 18" Size="8" OffsA="144" RestoreInfo="ANotFound"/>
+								<Link VarA="MAIN.MbMaster_Write_Motor.OutData^D" TypeA="ARRAY [0..21] OF BYTE" InOutA="1" ParentTypeA="MB_KL6outData22B" GuidA="{18071995-0000-0000-0000-000300000016}" VarB="COM RxPDO-Map Outputs^Data Out 19" Size="8" OffsA="152" RestoreInfo="ANotFound"/>
+								<Link VarA="MAIN.MbMaster_Write_Motor.OutData^D" TypeA="ARRAY [0..21] OF BYTE" InOutA="1" ParentTypeA="MB_KL6outData22B" GuidA="{18071995-0000-0000-0000-000300000016}" VarB="COM RxPDO-Map Outputs^Data Out 2" Size="8" OffsA="16" RestoreInfo="ANotFound"/>
+								<Link VarA="MAIN.MbMaster_Write_Motor.OutData^D" TypeA="ARRAY [0..21] OF BYTE" InOutA="1" ParentTypeA="MB_KL6outData22B" GuidA="{18071995-0000-0000-0000-000300000016}" VarB="COM RxPDO-Map Outputs^Data Out 20" Size="8" OffsA="160" RestoreInfo="ANotFound"/>
+								<Link VarA="MAIN.MbMaster_Write_Motor.OutData^D" TypeA="ARRAY [0..21] OF BYTE" InOutA="1" ParentTypeA="MB_KL6outData22B" GuidA="{18071995-0000-0000-0000-000300000016}" VarB="COM RxPDO-Map Outputs^Data Out 21" Size="8" OffsA="168" RestoreInfo="ANotFound"/>
+								<Link VarA="MAIN.MbMaster_Write_Motor.OutData^D" TypeA="ARRAY [0..21] OF BYTE" InOutA="1" ParentTypeA="MB_KL6outData22B" GuidA="{18071995-0000-0000-0000-000300000016}" VarB="COM RxPDO-Map Outputs^Data Out 3" Size="8" OffsA="24" RestoreInfo="ANotFound"/>
+								<Link VarA="MAIN.MbMaster_Write_Motor.OutData^D" TypeA="ARRAY [0..21] OF BYTE" InOutA="1" ParentTypeA="MB_KL6outData22B" GuidA="{18071995-0000-0000-0000-000300000016}" VarB="COM RxPDO-Map Outputs^Data Out 4" Size="8" OffsA="32" RestoreInfo="ANotFound"/>
+								<Link VarA="MAIN.MbMaster_Write_Motor.OutData^D" TypeA="ARRAY [0..21] OF BYTE" InOutA="1" ParentTypeA="MB_KL6outData22B" GuidA="{18071995-0000-0000-0000-000300000016}" VarB="COM RxPDO-Map Outputs^Data Out 5" Size="8" OffsA="40" RestoreInfo="ANotFound"/>
+								<Link VarA="MAIN.MbMaster_Write_Motor.OutData^D" TypeA="ARRAY [0..21] OF BYTE" InOutA="1" ParentTypeA="MB_KL6outData22B" GuidA="{18071995-0000-0000-0000-000300000016}" VarB="COM RxPDO-Map Outputs^Data Out 6" Size="8" OffsA="48" RestoreInfo="ANotFound"/>
+								<Link VarA="MAIN.MbMaster_Write_Motor.OutData^D" TypeA="ARRAY [0..21] OF BYTE" InOutA="1" ParentTypeA="MB_KL6outData22B" GuidA="{18071995-0000-0000-0000-000300000016}" VarB="COM RxPDO-Map Outputs^Data Out 7" Size="8" OffsA="56" RestoreInfo="ANotFound"/>
+								<Link VarA="MAIN.MbMaster_Write_Motor.OutData^D" TypeA="ARRAY [0..21] OF BYTE" InOutA="1" ParentTypeA="MB_KL6outData22B" GuidA="{18071995-0000-0000-0000-000300000016}" VarB="COM RxPDO-Map Outputs^Data Out 8" Size="8" OffsA="64" RestoreInfo="ANotFound"/>
+								<Link VarA="MAIN.MbMaster_Write_Motor.OutData^D" TypeA="ARRAY [0..21] OF BYTE" InOutA="1" ParentTypeA="MB_KL6outData22B" GuidA="{18071995-0000-0000-0000-000300000016}" VarB="COM RxPDO-Map Outputs^Data Out 9" Size="8" OffsA="72" RestoreInfo="ANotFound"/>
+							</OwnerB>
+						</OwnerA>
+					</UnrestoredVarLinks>
+					<Contexts>
+						<Context>
+							<Id>0</Id>
+							<Name>PlcTask</Name>
+							<ManualConfig>
+								<OTCID>#x02010030</OTCID>
+							</ManualConfig>
+							<Priority>20</Priority>
+							<CycleTime>10000000</CycleTime>
+						</Context>
+					</Contexts>
+					<TaskPouOids>
+						<TaskPouOid Prio="20" OTCID="#x08502001"/>
+					</TaskPouOids>
+				</Instance>
+			</Project>
+		</Plc>
+	</Project>
+</TcSmProject>

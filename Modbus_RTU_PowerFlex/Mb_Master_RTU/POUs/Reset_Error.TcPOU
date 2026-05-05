@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.17">
+  <POU Name="Reset_Error" Id="{9647c7d0-c54f-42f2-b331-6de7c96dad60}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK Reset_Error
+
+VAR
+	modbus485: ModbusRtuMasterV2_KL6x22B;
+	execute: BOOL;
+	Busy: BOOL;
+	Error: BOOL;
+	ErrorId: MODBUS_ERRORS;
+	cbRead: UINT;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[modbus485.WriteSingleRegister(
+	UnitID:= 1, 
+	Quantity:= 1, 
+	MBAddr:= 551, 
+	cbLength:= SIZEOF(Reset_Error), 
+	pMemoryAddr:= ADR(Reset_Error), 
+	Execute:= execute, 
+	Timeout:= T#1S, 
+	BUSY=> Busy, 
+	Error=> Error, 
+	ErrorId=>ErrorId, 
+	cbRead=> cbRead);]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

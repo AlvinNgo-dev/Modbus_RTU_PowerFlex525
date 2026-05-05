@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.17">
+  <POU Name="Write_Regs" Id="{542ec5be-f4bc-4b5c-9644-750d3c0934db}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK Write_Regs
+VAR
+	modbus485: ModbusRtuMasterV2_KL6x22B;
+	WriteData : ARRAY [1..2] OF INT;
+	Write : BOOL;
+	Busy: BOOL;
+	Error: BOOL;
+	ErrorId: MODBUS_ERRORS;
+	cbRead: UINT;
+
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[
+modbus485.WriteRegs(
+	UnitID:= 1, 
+	Quantity:= 2, 
+	MBAddr:= 8192, 
+	cbLength:= SIZEOF(WriteData), 
+	pMemoryAddr:= ADR(WriteData), 
+	Execute:= Write, 
+	Timeout:= T#1S, 
+	BUSY=> Busy, 
+	Error=> Error, 
+	ErrorId=>ErrorId, 
+	cbRead=> cbRead);]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<TcLicenseInfo xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.beckhoff.com/schemas/2011/11/TcLicenseInfo">
+	<LicenseInfo>
+		<SystemId>{F42D1B72-F8A8-AB68-EDFC-F806615297E4}</SystemId>
+		<IssueTime>2026-05-04T08:20:00</IssueTime>
+		<ExpireTime>2026-05-12T00:00:00</ExpireTime>
+		<LicenseKey>0ff45469ec02378af13e36cbdaa299e2d8904c59a22a35408c2bceee4b0502adbf75622b9f6661db49763d742dd1d4cb30e4e06a0c4d13ba22be5c4d9dfe67c0c18be093c53fad5ece0a029e25224041efa894b69ee6df727fc00e4200659e3f4dcf12cb436bf652846b0e024e4a15db531faa24af889f226f10ce40a18a20d9df67c3da9377bfd40c7ca5dbed3bd1db8c6110bc705d7f9e2e239301defc4a87c36949ac9982ac685fcaec5c0f8f470eb59fa8bb595be7338dc66638d286c7f36b5b315afa3b31fb28fc02841771257a13217b1bdec8e8424b67087ce6a96140be86709f59032a7b8357a35456162ff7e28a18e134cb6615526e77aa8e3612af</LicenseKey>
+		<License>
+			<LicenseId>{A1AF8A04-C08D-4853-A5A0-0E6C3A278A8C}</LicenseId>
+			<Name>TC3 Modbus-RTU</Name>
+			<OrderNo>TF6255</OrderNo>
+		</License>
+		<License>
+			<LicenseId>{4C256767-E6E6-4AF5-BD68-9F7ABAD0C200}</LicenseId>
+			<Name>TC3 ADS</Name>
+			<OrderNo>TC1000</OrderNo>
+		</License>
+		<License>
+			<LicenseId>{3FF18E97-7754-401B-93FB-70544DE28A13}</LicenseId>
+			<Name>TC3 IO</Name>
+			<OrderNo>TC1100</OrderNo>
+		</License>
+		<License>
+			<LicenseId>{66689887-CCBD-452C-AC9A-039D997C6E66}</LicenseId>
+			<Name>TC3 PLC</Name>
+			<OrderNo>TC1200</OrderNo>
+		</License>
+	</LicenseInfo>
+</TcLicenseInfo>

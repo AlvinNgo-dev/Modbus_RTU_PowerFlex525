@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.17">
+  <POU Name="MAIN" Id="{05358d61-b43a-46cb-b82f-25958e9b8009}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM MAIN
+VAR
+   	Frequency_Command : REAL;
+	Output_Frequency : REAL;
+	Output_Current : REAL;
+	DCBUS_Voltage : REAL;
+	Voltage_Output : INT;
+	ReadRegs : Read_Regs();
+	WriteRegs : Write_Regs();
+	ResetError : Reset_Error();
+	delay_read : TON;
+	delay_write : ton;
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[delay_read(PT :=T#10S);
+delay_write(PT :=T#5S);
+ReadRegs();
+WriteRegs();
+ResetError();
+Frequency_Command := INT_TO_REAL(WriteRegs.WriteData[2])/100;
+Output_Frequency := INT_TO_REAL(ReadRegs.ReadData[2])/100;
+Output_Current := INT_TO_REAL(ReadRegs.ReadData[3])/10;
+DCBUS_Voltage := INT_TO_REAL(ReadRegs.ReadData[4])/10;]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

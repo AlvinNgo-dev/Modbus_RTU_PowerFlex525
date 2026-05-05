@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.17">
+  <POU Name="Read_Regs" Id="{2f9cc62c-5001-4ef0-aa30-ca27b6ab7206}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK Read_Regs
+VAR_INPUT
+END_VAR
+VAR_OUTPUT
+END_VAR
+VAR
+	modbus485: ModbusRtuMasterV2_KL6x22B;
+	ReadData : ARRAY [0..10] OF INT;
+	read : BOOL;
+	Busy: BOOL;
+	Error: BOOL;
+	ErrorId: MODBUS_ERRORS;
+	cbRead: UINT;
+
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[
+modbus485.ReadRegs(
+	UnitID:= 1, 
+	Quantity:= 5, 
+	MBAddr:= 8449, 
+	cbLength:= SIZEOF(ReadData), 
+	pMemoryAddr:= ADR(ReadData), 
+	Execute:= read, 
+	Timeout:= T#1S, 
+	BUSY=> Busy, 
+	Error=> Error, 
+	ErrorId=>ErrorId, 
+	cbRead=> cbRead );]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>
